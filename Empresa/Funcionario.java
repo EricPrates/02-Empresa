@@ -13,7 +13,8 @@ public class Funcionario
         
     }
     
-    public Funcionario(double salarioBase,int numeroFilhos,boolean ehTrabalhadorNoturno,boolean ehVendedor,
+    public Funcionario(double salarioBase,int numeroFilhos,boolean ehTrabalhadorNoturno,
+    boolean ehVendedor,
     boolean ehChefia, double totalVendas,int tempoTrabalho, String nome){
         this.nome = nome;
         this.numeroFilhos = numeroFilhos;
@@ -22,10 +23,78 @@ public class Funcionario
         this.ehVendedor= ehVendedor;
         this.ehChefia = ehChefia;
         this.totalVendas = totalVendas;
-        this.nome = nome;
+        
         
     }
     
+    public void setSalarioBase(double salarioBase)
+    {
+        this.salarioBase = salarioBase;
+    }
+    
+    public double getSalarioBase()
+    {
+        return salarioBase;
+    }
+    
+    public void setNome(String nome)
+    {
+        this.nome = nome;
+    }
+    
+    public String getNome()
+    {
+        return nome;
+    }
+    
+    public void setNumeroFilhos(int numeroFilhos)
+    {
+        this.numeroFilhos = numeroFilhos;
+    }
+    
+    public int getNumero()
+    {
+        return numeroFilhos;
+    }
+    public void setTempoTrabalho(int tempoTrabalho)
+    {
+        this.tempoTrabalho = tempoTrabalho;
+    }
+    
+    public int getTempoTrabalho()
+    {
+        return tempoTrabalho;
+    }
+    
+      public void setTotalVendas(double totalVendas)
+    {
+        this.totalVendas = totalVendas;
+    }
+    
+    public double getTotalVendas()
+    {
+        return totalVendas;
+    }
+    
+    public void setEhTrabalhadorNoturno(boolean ehTrabalhadorNoturno){
+        this.ehTrabalhadorNoturno = ehTrabalhadorNoturno;
+    }
+    public boolean getEhTrabalhadorNoturno(){
+        return ehTrabalhadorNoturno;
+    }
+    public void setEhVendedor(boolean ehVendedor){
+        this.ehVendedor = ehVendedor;
+    }
+    public boolean getEhVendedor(){
+        return ehVendedor;
+    }
+    public void setEhChefia(boolean ehehChefiar){
+        this.ehVendedor = ehVendedor;
+    }
+    public boolean getEhChefia(){
+        return ehChefia;
+    }
+        
     public double salarioLiquido(){
         return 0;
     }
