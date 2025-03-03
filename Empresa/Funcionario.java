@@ -52,7 +52,7 @@ public class Funcionario
         this.numeroFilhos = numeroFilhos;
     }
     
-    public int getNumero()
+    public int getNumeroFilhos()
     {
         return numeroFilhos;
     }
@@ -79,11 +79,12 @@ public class Funcionario
     public void setEhTrabalhadorNoturno(boolean ehTrabalhadorNoturno){
         this.ehTrabalhadorNoturno = ehTrabalhadorNoturno;
     }
-    public boolean getEhTrabalhadorNoturno(){
+    public double getEhTrabalhadorNoturno(){
         if(ehTrabalhadorNoturno)
         {
-            
+            return salarioBase / 100 * 8;
         }
+        return 0;
     }
     public void setEhVendedor(boolean ehVendedor){
         this.ehVendedor = ehVendedor;
@@ -91,13 +92,13 @@ public class Funcionario
     public boolean getEhVendedor(){
         return ehVendedor;
     }
-    public void setEhVendedor(boolean ehVendedor){
-        this.ehVendedor = ehVendedor;
+    public void setEhChefia(boolean ehChefia){
+        this.ehChefia = ehChefia;
     }
     public double getEhChefia(){
         double chefia;
         if(ehChefia){
-            chefia = salarioBase()/ 100 * 5;
+            chefia = salarioBase/ 100 * 5;
             return chefia;
         }
         return 0;
@@ -108,10 +109,35 @@ public class Funcionario
          return inss;
          
     }
+    
+    public double getComissaoVendas()
+    {
+        double comissao;
+        if(ehVendedor)
+        {
+           comissao =  getTotalVendas()/100 * 10;
+           return comissao;
+        }
+        else return 0;
+    }
+    public double calculaQuinquenio(){
+        int  quinquenio = getTempoTrabalho() / 5;
+         if(quinquenio / 5 >= 1){
+             return salarioBase / 100 * 3 * quinquenio;
+         }
+          else return 0;
         
+    }
+    
+    public double bonusPorFilho(){
+        return getNumeroFilhos() * 50;
+    }
     public double salarioLiquido(){
-        double salarioLiquido = salarioBase() - calculaInss() + getEhChefia()
-        + getEhTrabalhadorNoturno() + 
+        double salarioLiquido = salarioBase - calculaInss() + getEhChefia()
+        + getEhTrabalhadorNoturno() + bonusPorFilho() + getComissaoVendas() 
+        + calculaQuinquenio();
+        
+        return salarioLiquido;
     }
     
     

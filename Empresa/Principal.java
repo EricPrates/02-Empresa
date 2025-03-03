@@ -1,33 +1,78 @@
+import java.util.Scanner;
 
-/**
- * Escreva uma descrição da classe Principal aqui.
- * 
- * @author (seu nome) 
- * @version (um número da versão ou uma data)
- */
+
 public class Principal
 {
-    // variáveis de instância - substitua o exemplo abaixo pelo seu próprio
-    private int x;
-
-    /**
-     * Construtor para objetos da classe Principal
-     */
-    public Principal()
+    public static void main(String[]args)
     {
-        // inicializa variáveis de instância
-        x = 0;
-    }
-
-    /**
-     * Um exemplo de um método - substitua este comentário pelo seu próprio
-     * 
-     * @param  y   um exemplo de um parâmetro de método
-     * @return     a soma de x e y 
-     */
-    public int sampleMethod(int y)
-    {
-        // escreva seu código aqui
-        return x + y;
+       Scanner le = new Scanner(System.in);
+       Funcionario func = new Funcionario();
+       
+       System.out.println("Qual o nome do funcionário ?");
+       func.setNome(le.next());
+       
+       System.out.println("Qual o salario base do funcionario ?");
+       func.setSalarioBase(le.nextInt());
+       
+       System.out.println("O funcionario possui cargo de chefia?(S/N)");
+       String chef = le.next();
+       if(chef.equalsIgnoreCase("s"))
+        {
+            func.setEhChefia(true);
+        }
+        if(chef.equalsIgnoreCase("n")){
+            func.setEhChefia(false);
+        }
+        else 
+        {
+            System.out.println("Digite S ou N");
+        return;
+        }
+        
+        
+        System.out.println("O funcionario é trabalhador noturno? (S/N)");
+        String noturno = le.next();
+        if(noturno.equalsIgnoreCase("s"))
+        {
+            func.setEhTrabalhadorNoturno(true);
+        }
+        if(noturno.equalsIgnoreCase("n")){
+            func.setEhTrabalhadorNoturno(false);
+        }
+        else 
+        {
+            System.out.println("Digite S ou N");
+        return;
+        }
+        
+        
+        System.out.println("Quantos filhos o trabalhador possui?");
+        func.setNumeroFilhos(le.nextInt());
+        
+        System.out.println("O funcionário é vendedor?(S/N)");
+        String vend = le.next();
+        
+        if(vend.equalsIgnoreCase("s"))
+        {
+            func.setEhTrabalhadorNoturno(true);
+            System.out.println("Qual o valor total das vendas do funcionario?");
+            func.setTotalVendas(le.nextDouble());
+            
+        }
+        if(vend.equalsIgnoreCase("n")){
+            func.setEhTrabalhadorNoturno(false);
+        }
+        else 
+        {
+            System.out.println("Digite S ou N");
+        return;
+        }
+        
+        System.out.println("Quanto tempo de trabalho o funcionariopossui na empresa?");
+        func.setTempoTrabalho(le.nextInt());
+         
+        System.out.println("O salário líquido do funcionário é " + func.salarioLiquido());
+        
+        
     }
 }
