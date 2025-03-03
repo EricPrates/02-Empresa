@@ -80,7 +80,10 @@ public class Funcionario
         this.ehTrabalhadorNoturno = ehTrabalhadorNoturno;
     }
     public boolean getEhTrabalhadorNoturno(){
-        return ehTrabalhadorNoturno;
+        if(ehTrabalhadorNoturno)
+        {
+            
+        }
     }
     public void setEhVendedor(boolean ehVendedor){
         this.ehVendedor = ehVendedor;
@@ -88,15 +91,29 @@ public class Funcionario
     public boolean getEhVendedor(){
         return ehVendedor;
     }
-    public void setEhChefia(boolean ehehChefiar){
+    public void setEhVendedor(boolean ehVendedor){
         this.ehVendedor = ehVendedor;
     }
-    public boolean getEhChefia(){
-        return ehChefia;
+    public double getEhChefia(){
+        double chefia;
+        if(ehChefia){
+            chefia = salarioBase()/ 100 * 5;
+            return chefia;
+        }
+        return 0;
+    }
+    public double calculaInss(){
+        double inss;
+         inss = salarioBase/100 * 13;
+         return inss;
+         
     }
         
     public double salarioLiquido(){
-        return 0;
+        double salarioLiquido = salarioBase() - calculaInss() + getEhChefia()
+        + getEhTrabalhadorNoturno() + 
     }
+    
+    
     
 }
