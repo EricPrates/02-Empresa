@@ -84,7 +84,7 @@ public class Funcionario
         {
             return salarioBase / 100 * 8;
         }
-        return 0;
+       else return 0;
     }
     public void setEhVendedor(boolean ehVendedor){
         this.ehVendedor = ehVendedor;
@@ -97,11 +97,11 @@ public class Funcionario
     }
     public double getEhChefia(){
         double chefia;
-        if(ehChefia){
+        if(ehChefia==true){
             chefia = salarioBase/ 100 * 5;
             return chefia;
         }
-        return 0;
+        else return 0;
     }
     public double calculaInss(){
         double inss;

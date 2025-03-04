@@ -1,4 +1,3 @@
-import java.util.Arraylist;
 import java.util.ArrayList;
 
 
@@ -10,10 +9,12 @@ public class Empresa
     public Empresa(){
         
     }
-     public Empresa(String nome){
-        this.func = new Arraylist<>();
+     public Empresa(ArrayList func, String nome){
+        func = new ArrayList<>();
         this.nome = nome;
     }
-    
+    public void addFuncionario(Funcionario fun){
+        func.add(fun); 
+    }
     
 }

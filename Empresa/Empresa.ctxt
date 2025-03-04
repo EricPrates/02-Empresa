@@ -1,3 +1,9 @@
 #BlueJ class context
 comment0.target=Empresa
-numComments=1
+comment1.params=
+comment1.target=Empresa()
+comment2.params=func\ nome
+comment2.target=Empresa(java.util.ArrayList,\ java.lang.String)
+comment3.params=fun
+comment3.target=void\ addFuncionario(Funcionario)
+numComments=4
