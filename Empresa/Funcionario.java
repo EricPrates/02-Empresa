@@ -28,7 +28,7 @@ public class Funcionario
     }
     
     public void setSalarioBase(double salarioBase)
-    {
+    {   if(salarioBase >= 0)
         this.salarioBase = salarioBase;
     }
     
@@ -38,7 +38,7 @@ public class Funcionario
     }
     
     public void setNome(String nome)
-    {
+    {   
         this.nome = nome;
     }
     
@@ -80,11 +80,7 @@ public class Funcionario
         this.ehTrabalhadorNoturno = ehTrabalhadorNoturno;
     }
     public double getEhTrabalhadorNoturno(){
-        if(ehTrabalhadorNoturno)
-        {
-            return salarioBase / 100 * 8;
-        }
-       else return 0;
+        return ehTrabalhadorNoturno ? salarioBase / 100 * 8: 0;        
     }
     public void setEhVendedor(boolean ehVendedor){
         this.ehVendedor = ehVendedor;
@@ -97,11 +93,12 @@ public class Funcionario
     }
     public double getEhChefia(){
         double chefia;
-        if(ehChefia==true){
+        if(ehChefia){
             chefia = salarioBase/ 100 * 5;
-            return chefia;
+            
         }
-        else return 0;
+        else chefia =  0;
+        return chefia;
     }
     public double calculaInss(){
         double inss;
@@ -122,7 +119,7 @@ public class Funcionario
     }
     public double calculaQuinquenio(){
         int  quinquenio = getTempoTrabalho() / 5;
-         if(quinquenio / 5 >= 1){
+         if(quinquenio >= 1 && getTempoTrabalho()% 5 == 0){
              return salarioBase / 100 * 3 * quinquenio;
          }
           else return 0;
@@ -130,7 +127,8 @@ public class Funcionario
     }
     
     public double bonusPorFilho(){
-        return getNumeroFilhos() * 50;
+        return numeroFilhos <= 3 ? getNumeroFilhos() * 50 :  numeroFilhos * 50 * 3;
+       
     }
     public double salarioLiquido(){
         double salarioLiquido = salarioBase - calculaInss() + getEhChefia()
