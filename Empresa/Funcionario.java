@@ -91,6 +91,9 @@ public class Funcionario
     public void setEhChefia(boolean ehChefia){
         this.ehChefia = ehChefia;
     }
+    public boolean getEhChefe(){
+        return ehChefia;
+    }
     public double getEhChefia(){
         double chefia;
         if(ehChefia){
