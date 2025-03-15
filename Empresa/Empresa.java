@@ -36,10 +36,15 @@ public class Empresa
     public Funcionario maiorSalarioSemChefia(){
         Funcionario maior= new Funcionario();
         
-        for(int i = 0; i <funcionarios.size(); i++){
+        /*for(int i = 0; i <funcionarios.size(); i++){
             if( !funcionarios.get(i).getEhChefe() && maior.salarioLiquido() <= 
             funcionarios.get(i).salarioLiquido()){
                 maior = funcionarios.get(i);
+            }
+        }*/
+        for(Funcionario f : funcionarios){
+            if (!f.getEhChefe() && maior.salarioLiquido() <= f.salarioLiquido()){
+                maior = f;
             }
         }
         return maior;
