@@ -26,7 +26,7 @@ public class Empresa
     public String getNome(){
         return nome;
     }
-    public double totalsalarios(){
+    public double totalSalario(){
         double total = 0;
         for(int i = 0; i < funcionarios.size(); i++){
             total += funcionarios.get(i).salarioLiquido();

@@ -8,6 +8,8 @@ public class Principal
        Scanner le = new Scanner(System.in);
        Funcionario func = new Funcionario();
        Empresa emp = new Empresa();
+       
+       
        System.out.println("Qual o nome do funcionário ?");
        func.setNome(le.next());
        
